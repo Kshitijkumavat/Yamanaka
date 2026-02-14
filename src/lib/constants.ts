@@ -1,5 +1,8 @@
-export const SPLIT_TYPES = {
-  EQUAL: "equal",
-  PERCENTAGE: "percentage",
-  EXACT: "exact",
+export const APP_NAME = "YugenAI";
+
+export const PLATFORMS = {
+  LINKEDIN: "LINKEDIN",
+  EMAIL: "EMAIL",
+  WHATSAPP: "WHATSAPP",
+  INSTAGRAM: "INSTAGRAM",
 } as const;

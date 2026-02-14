@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: "YugenAI",
         short_name: "YugenAI",
-        description: "YugenAI group trip expenses offline",
+        description: "YugenAI LinkedIn Intelligence and Outreach Generator",
         theme_color: "#ffffff",
         background_color: "#ffffff",
         display: "standalone",

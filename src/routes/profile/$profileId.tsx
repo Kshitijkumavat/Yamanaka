@@ -72,7 +72,7 @@ function ProfileResult() {
             Building Intelligence...
           </h2>
           <p className="text-slate-500 font-medium">
-            Gemini is analyzing profile patterns and tone.
+            AI is analyzing profile patterns and tone.
           </p>
         </div>
       </div>

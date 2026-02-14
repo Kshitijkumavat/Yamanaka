@@ -13,7 +13,7 @@ export const Route = createRootRoute({
             <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white">
               <Zap size={18} fill="currentColor" />
             </div>
-            persona.ai
+            YugenAI
           </Link>
         </div>
       </nav>
