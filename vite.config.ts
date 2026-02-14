@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["favicon.ico", "apple-touch-icon.png", "mask-icon.svg"],
       manifest: {
-        name: "split",
-        short_name: "split",
-        description: "Split group trip expenses offline",
+        name: "YugenAI",
+        short_name: "YugenAI",
+        description: "YugenAI group trip expenses offline",
         theme_color: "#ffffff",
         background_color: "#ffffff",
         display: "standalone",

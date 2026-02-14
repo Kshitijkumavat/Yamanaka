@@ -5,17 +5,15 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function generateId() {
-  return Math.random().toString(36).substring(2, 9);
+export function extractProfileId(url: string): string {
+  try {
+    const parts = url.split("/in/")[1].split("/");
+    return parts[0] || Math.random().toString(36).substring(7);
+  } catch {
+    return Math.random().toString(36).substring(7);
+  }
 }
 
-export function formatCurrency(amount: number, currency: string) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: currency === "₹" ? "INR" : "USD",
-    currencyDisplay: "narrowSymbol",
-  })
-    .format(amount)
-    .replace("US$", "$")
-    .replace("INR", "₹");
+export function cleanText(text: string): string {
+  return text.replace(/<[^>]*>?/gm, "").trim();
 }

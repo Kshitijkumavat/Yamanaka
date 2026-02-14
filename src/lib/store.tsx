@@ -1,85 +1,32 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { Trip, Expense, Member } from "./types";
-import { generateId } from "./utils";
+import { ProfileIntelligence } from "./types";
 
-interface TripState {
-  trips: Trip[];
-  addTrip: (name: string, memberNames: string[]) => void;
-  deleteTrip: (id: string) => void;
-  addMember: (tripId: string, name: string) => void;
-  addExpense: (tripId: string, expense: Omit<Expense, "id" | "date">) => void;
-  deleteExpense: (tripId: string, expenseId: string) => void;
+interface IntelligenceState {
+  history: Record<string, ProfileIntelligence>;
+  saveIntelligence: (id: string, data: ProfileIntelligence) => void;
+  deleteIntelligence: (id: string) => void;
+  clearHistory: () => void;
 }
 
-export const useTripStore = create<TripState>()(
+export const useIntelligenceStore = create<IntelligenceState>()(
   persist(
     (set) => ({
-      trips: [],
-      addTrip: (name, memberNames) =>
+      history: {},
+      saveIntelligence: (id, data) =>
+        set((state) => ({
+          history: { ...state.history, [id]: data },
+        })),
+      deleteIntelligence: (id) =>
         set((state) => {
-          const members: Member[] = memberNames.map((n) => ({
-            id: generateId(),
-            name: n,
-          }));
-          return {
-            trips: [
-              ...state.trips,
-              {
-                id: generateId(),
-                name,
-                currency: "₹",
-                members,
-                expenses: [],
-              },
-            ],
-          };
+          const newHistory = { ...state.history };
+          delete newHistory[id];
+          return { history: newHistory };
         }),
-      deleteTrip: (id) =>
-        set((state) => ({
-          trips: state.trips.filter((t) => t.id !== id),
-        })),
-      addMember: (tripId, name) =>
-        set((state) => ({
-          trips: state.trips.map((t) =>
-            t.id === tripId
-              ? {
-                  ...t,
-                  members: [...t.members, { id: generateId(), name }],
-                }
-              : t,
-          ),
-        })),
-      addExpense: (tripId, expenseData) =>
-        set((state) => ({
-          trips: state.trips.map((t) => {
-            if (t.id !== tripId) return t;
-            return {
-              ...t,
-              expenses: [
-                ...t.expenses,
-                {
-                  ...expenseData,
-                  id: generateId(),
-                  date: new Date().toISOString(),
-                },
-              ],
-            };
-          }),
-        })),
-      deleteExpense: (tripId, expenseId) =>
-        set((state) => ({
-          trips: state.trips.map((t) => {
-            if (t.id !== tripId) return t;
-            return {
-              ...t,
-              expenses: t.expenses.filter((e) => e.id !== expenseId),
-            };
-          }),
-        })),
+      clearHistory: () => set({ history: {} }),
     }),
     {
-      name: "split-storage",
+      name: "persona-intelligence-storage",
     },
   ),
 );

@@ -1,39 +1,38 @@
-export type SplitType = "equal" | "percentage" | "exact";
+export type Platform = "EMAIL" | "LINKEDIN" | "WHATSAPP" | "INSTAGRAM";
 
-export interface Member {
+export interface LinkedInProfile {
   id: string;
+  url: string;
+  fullName: string;
+  headline: string;
+  currentRole: string;
+  company: string;
+  location: string;
+  about: string;
+  experience: string[];
+  skills: string[];
+}
+
+export interface Persona {
   name: string;
+  role: string;
+  seniority: string;
+  industry: string;
+  tone: string;
+  style_hint: string;
+  interests: string[];
 }
 
-export interface Expense {
-  id: string;
-  title: string;
-  amount: number;
-  paidBy: string;
-  involvedMembers: string[];
-  splitType: SplitType;
-  splitValues: Record<string, number>;
-  date: string;
+export interface OutreachOutputs {
+  EMAIL: string;
+  LINKEDIN: string;
+  WHATSAPP: string;
+  INSTAGRAM: string;
 }
 
-export interface Trip {
-  id: string;
-  name: string;
-  currency: string;
-  members: Member[];
-  expenses: Expense[];
-}
-
-export interface Settlement {
-  from: string;
-  to: string;
-  amount: number;
-  paid: boolean;
-}
-
-export interface Balance {
-  memberId: string;
-  paid: number;
-  owed: number;
-  net: number;
+export interface ProfileIntelligence {
+  profile: LinkedInProfile;
+  persona: Persona;
+  outputs: OutreachOutputs;
+  timestamp: number;
 }

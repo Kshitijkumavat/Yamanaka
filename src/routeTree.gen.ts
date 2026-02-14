@@ -9,133 +9,48 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as CreateRouteImport } from './routes/create'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as TripTripIdRouteRouteImport } from './routes/trip/$tripId/route'
-import { Route as TripTripIdIndexRouteImport } from './routes/trip/$tripId/index'
-import { Route as TripTripIdSettleRouteImport } from './routes/trip/$tripId/settle'
-import { Route as TripTripIdPeopleRouteImport } from './routes/trip/$tripId/people'
-import { Route as TripTripIdExpensesRouteImport } from './routes/trip/$tripId/expenses'
-import { Route as TripTripIdBalancesRouteImport } from './routes/trip/$tripId/balances'
+import { Route as ProfileProfileIdRouteImport } from './routes/profile/$profileId'
 
-const CreateRoute = CreateRouteImport.update({
-  id: '/create',
-  path: '/create',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TripTripIdRouteRoute = TripTripIdRouteRouteImport.update({
-  id: '/trip/$tripId',
-  path: '/trip/$tripId',
+const ProfileProfileIdRoute = ProfileProfileIdRouteImport.update({
+  id: '/profile/$profileId',
+  path: '/profile/$profileId',
   getParentRoute: () => rootRouteImport,
-} as any)
-const TripTripIdIndexRoute = TripTripIdIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => TripTripIdRouteRoute,
-} as any)
-const TripTripIdSettleRoute = TripTripIdSettleRouteImport.update({
-  id: '/settle',
-  path: '/settle',
-  getParentRoute: () => TripTripIdRouteRoute,
-} as any)
-const TripTripIdPeopleRoute = TripTripIdPeopleRouteImport.update({
-  id: '/people',
-  path: '/people',
-  getParentRoute: () => TripTripIdRouteRoute,
-} as any)
-const TripTripIdExpensesRoute = TripTripIdExpensesRouteImport.update({
-  id: '/expenses',
-  path: '/expenses',
-  getParentRoute: () => TripTripIdRouteRoute,
-} as any)
-const TripTripIdBalancesRoute = TripTripIdBalancesRouteImport.update({
-  id: '/balances',
-  path: '/balances',
-  getParentRoute: () => TripTripIdRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/create': typeof CreateRoute
-  '/trip/$tripId': typeof TripTripIdRouteRouteWithChildren
-  '/trip/$tripId/balances': typeof TripTripIdBalancesRoute
-  '/trip/$tripId/expenses': typeof TripTripIdExpensesRoute
-  '/trip/$tripId/people': typeof TripTripIdPeopleRoute
-  '/trip/$tripId/settle': typeof TripTripIdSettleRoute
-  '/trip/$tripId/': typeof TripTripIdIndexRoute
+  '/profile/$profileId': typeof ProfileProfileIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/create': typeof CreateRoute
-  '/trip/$tripId/balances': typeof TripTripIdBalancesRoute
-  '/trip/$tripId/expenses': typeof TripTripIdExpensesRoute
-  '/trip/$tripId/people': typeof TripTripIdPeopleRoute
-  '/trip/$tripId/settle': typeof TripTripIdSettleRoute
-  '/trip/$tripId': typeof TripTripIdIndexRoute
+  '/profile/$profileId': typeof ProfileProfileIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/create': typeof CreateRoute
-  '/trip/$tripId': typeof TripTripIdRouteRouteWithChildren
-  '/trip/$tripId/balances': typeof TripTripIdBalancesRoute
-  '/trip/$tripId/expenses': typeof TripTripIdExpensesRoute
-  '/trip/$tripId/people': typeof TripTripIdPeopleRoute
-  '/trip/$tripId/settle': typeof TripTripIdSettleRoute
-  '/trip/$tripId/': typeof TripTripIdIndexRoute
+  '/profile/$profileId': typeof ProfileProfileIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/create'
-    | '/trip/$tripId'
-    | '/trip/$tripId/balances'
-    | '/trip/$tripId/expenses'
-    | '/trip/$tripId/people'
-    | '/trip/$tripId/settle'
-    | '/trip/$tripId/'
+  fullPaths: '/' | '/profile/$profileId'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/create'
-    | '/trip/$tripId/balances'
-    | '/trip/$tripId/expenses'
-    | '/trip/$tripId/people'
-    | '/trip/$tripId/settle'
-    | '/trip/$tripId'
-  id:
-    | '__root__'
-    | '/'
-    | '/create'
-    | '/trip/$tripId'
-    | '/trip/$tripId/balances'
-    | '/trip/$tripId/expenses'
-    | '/trip/$tripId/people'
-    | '/trip/$tripId/settle'
-    | '/trip/$tripId/'
+  to: '/' | '/profile/$profileId'
+  id: '__root__' | '/' | '/profile/$profileId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CreateRoute: typeof CreateRoute
-  TripTripIdRouteRoute: typeof TripTripIdRouteRouteWithChildren
+  ProfileProfileIdRoute: typeof ProfileProfileIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/create': {
-      id: '/create'
-      path: '/create'
-      fullPath: '/create'
-      preLoaderRoute: typeof CreateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -143,75 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/trip/$tripId': {
-      id: '/trip/$tripId'
-      path: '/trip/$tripId'
-      fullPath: '/trip/$tripId'
-      preLoaderRoute: typeof TripTripIdRouteRouteImport
+    '/profile/$profileId': {
+      id: '/profile/$profileId'
+      path: '/profile/$profileId'
+      fullPath: '/profile/$profileId'
+      preLoaderRoute: typeof ProfileProfileIdRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/trip/$tripId/': {
-      id: '/trip/$tripId/'
-      path: '/'
-      fullPath: '/trip/$tripId/'
-      preLoaderRoute: typeof TripTripIdIndexRouteImport
-      parentRoute: typeof TripTripIdRouteRoute
-    }
-    '/trip/$tripId/settle': {
-      id: '/trip/$tripId/settle'
-      path: '/settle'
-      fullPath: '/trip/$tripId/settle'
-      preLoaderRoute: typeof TripTripIdSettleRouteImport
-      parentRoute: typeof TripTripIdRouteRoute
-    }
-    '/trip/$tripId/people': {
-      id: '/trip/$tripId/people'
-      path: '/people'
-      fullPath: '/trip/$tripId/people'
-      preLoaderRoute: typeof TripTripIdPeopleRouteImport
-      parentRoute: typeof TripTripIdRouteRoute
-    }
-    '/trip/$tripId/expenses': {
-      id: '/trip/$tripId/expenses'
-      path: '/expenses'
-      fullPath: '/trip/$tripId/expenses'
-      preLoaderRoute: typeof TripTripIdExpensesRouteImport
-      parentRoute: typeof TripTripIdRouteRoute
-    }
-    '/trip/$tripId/balances': {
-      id: '/trip/$tripId/balances'
-      path: '/balances'
-      fullPath: '/trip/$tripId/balances'
-      preLoaderRoute: typeof TripTripIdBalancesRouteImport
-      parentRoute: typeof TripTripIdRouteRoute
     }
   }
 }
 
-interface TripTripIdRouteRouteChildren {
-  TripTripIdBalancesRoute: typeof TripTripIdBalancesRoute
-  TripTripIdExpensesRoute: typeof TripTripIdExpensesRoute
-  TripTripIdPeopleRoute: typeof TripTripIdPeopleRoute
-  TripTripIdSettleRoute: typeof TripTripIdSettleRoute
-  TripTripIdIndexRoute: typeof TripTripIdIndexRoute
-}
-
-const TripTripIdRouteRouteChildren: TripTripIdRouteRouteChildren = {
-  TripTripIdBalancesRoute: TripTripIdBalancesRoute,
-  TripTripIdExpensesRoute: TripTripIdExpensesRoute,
-  TripTripIdPeopleRoute: TripTripIdPeopleRoute,
-  TripTripIdSettleRoute: TripTripIdSettleRoute,
-  TripTripIdIndexRoute: TripTripIdIndexRoute,
-}
-
-const TripTripIdRouteRouteWithChildren = TripTripIdRouteRoute._addFileChildren(
-  TripTripIdRouteRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CreateRoute: CreateRoute,
-  TripTripIdRouteRoute: TripTripIdRouteRouteWithChildren,
+  ProfileProfileIdRoute: ProfileProfileIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
