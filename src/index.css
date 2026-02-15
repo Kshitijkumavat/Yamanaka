@@ -4,28 +4,40 @@
 
 @layer base {
   body {
-    background-color: #f2f0e9;
-    color: #1a1a1a;
+    background-color: theme("colors.background");
+    color: theme("colors.neutral.100");
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Inter", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Oswald", sans-serif;
+    letter-spacing: -0.02em;
   }
 }
 
-.bento-card {
-  @apply bg-white rounded-[2rem] border border-black/5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300;
-}
+@layer components {
+  .bento-card {
+    @apply bg-surface border border-neutral-700/50 shadow-level1 rounded-lg overflow-hidden transition-all duration-300;
+  }
 
-.bento-card:hover {
-  @apply shadow-[0_10px_30px_-10px_rgba(0,0,0,0.1)];
-}
+  .bento-card:hover {
+    @apply transform -translate-y-1 shadow-level2 border-primary/50;
+  }
 
-.mono {
-  @apply font-mono tracking-tighter;
-}
+  .mono {
+    @apply font-mono tracking-tighter;
+  }
 
-.btn-tactile {
-  @apply active:scale-95 transition-transform duration-100;
+  .btn-tactile {
+    @apply active:scale-95 transition-transform duration-100;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {

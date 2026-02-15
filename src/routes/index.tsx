@@ -36,12 +36,12 @@ function Index() {
   };
 
   return (
-    <div className="space-y-12 py-12">
-      <div className="text-center space-y-4">
-        <h1 className="text-5xl md:text-7xl font-black tracking-tight text-slate-900">
-          Intelligence for <span className="text-indigo-600">Outreach.</span>
+    <div className="space-y-16 py-16 animate-fadeIn">
+      <div className="text-center space-y-6">
+        <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white uppercase font-display leading-[0.9]">
+          Intelligence for <span className="text-primary">Outreach.</span>
         </h1>
-        <p className="text-slate-500 text-lg max-w-2xl mx-auto font-medium">
+        <p className="text-neutral-300 text-lg max-w-2xl mx-auto font-light leading-relaxed">
           Analyze LinkedIn profiles to generate high-conversion personas and
           channel-specific messages in seconds.
         </p>
@@ -49,25 +49,25 @@ function Index() {
 
       <div className="max-w-3xl mx-auto">
         <form onSubmit={handleSubmit(onSubmit)} className="relative group">
-          <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-indigo-600 transition-colors">
+          <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none text-neutral-500 group-focus-within:text-secondary transition-colors">
             <Search size={20} />
           </div>
           <input
             {...register("url")}
             placeholder="Paste LinkedIn Profile URL (e.g., linkedin.com/in/username)"
-            className="w-full pl-14 pr-36 py-5 bg-white border-2 border-slate-200 rounded-2xl outline-none focus:border-indigo-600 shadow-xl shadow-slate-200/50 transition-all text-lg"
+            className="w-full pl-14 pr-36 py-5 bg-surface border border-neutral-700 rounded-lg outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/50 shadow-level2 transition-all text-lg text-white placeholder:text-neutral-500"
           />
           <div className="absolute inset-y-2 right-2">
             <Button
               type="submit"
-              className="h-full px-8 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white"
+              className="h-full px-8 rounded-md bg-primary hover:bg-primary-700 text-white font-display uppercase tracking-wider"
             >
               Analyze
             </Button>
           </div>
         </form>
         {errors.url && (
-          <p className="mt-3 text-red-500 text-sm font-bold ml-2">
+          <p className="mt-3 text-primary text-sm font-bold ml-2 font-mono">
             {errors.url.message}
           </p>
         )}
@@ -75,7 +75,7 @@ function Index() {
 
       {historyArray.length > 0 && (
         <div className="space-y-6">
-          <div className="flex items-center gap-2 text-slate-400 font-bold uppercase tracking-widest text-xs">
+          <div className="flex items-center gap-2 text-neutral-500 font-bold uppercase tracking-widest text-xs font-mono">
             <History size={14} />
             Recent Analysis
           </div>
@@ -86,24 +86,24 @@ function Index() {
                 to="/profile/$profileId"
                 params={{ profileId: item.profile.id }}
                 search={{ url: item.profile.url }}
-                className="flex items-center justify-between p-5 bg-white border border-slate-200 rounded-2xl hover:border-indigo-600 transition-all group"
+                className="flex items-center justify-between p-5 bg-surface border border-neutral-800 rounded-lg hover:border-primary hover:shadow-glow transition-all group"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center text-slate-400 group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors">
+                  <div className="w-12 h-12 bg-neutral-800 rounded-md flex items-center justify-center text-neutral-500 group-hover:bg-primary group-hover:text-white transition-colors">
                     <User size={24} />
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-900">
+                    <h3 className="font-bold text-white font-display text-lg">
                       {item.profile.fullName}
                     </h3>
-                    <p className="text-xs text-slate-500 font-medium">
+                    <p className="text-xs text-secondary font-mono">
                       {item.persona.role}
                     </p>
                   </div>
                 </div>
                 <ArrowRight
                   size={18}
-                  className="text-slate-300 group-hover:text-indigo-600 transition-colors"
+                  className="text-neutral-500 group-hover:text-primary transition-colors"
                 />
               </Link>
             ))}

@@ -60,18 +60,18 @@ function ProfileResult() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-32 space-y-6">
+      <div className="flex flex-col items-center justify-center py-32 space-y-8 animate-fadeIn">
         <div className="relative">
-          <Loader2 size={64} className="text-indigo-600 animate-spin" />
+          <Loader2 size={64} className="text-primary animate-spin" />
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-8 h-8 bg-indigo-100 rounded-full" />
+            <div className="w-8 h-8 bg-secondary/20 rounded-full blur-md" />
           </div>
         </div>
-        <div className="text-center">
-          <h2 className="text-2xl font-black text-slate-900">
+        <div className="text-center space-y-2">
+          <h2 className="text-3xl font-bold text-white font-display uppercase tracking-wide">
             Building Intelligence...
           </h2>
-          <p className="text-slate-500 font-medium">
+          <p className="text-neutral-500 font-mono text-sm">
             AI is analyzing profile patterns and tone.
           </p>
         </div>
@@ -81,19 +81,19 @@ function ProfileResult() {
 
   if (error) {
     return (
-      <div className="max-w-md mx-auto py-20 text-center space-y-6">
-        <div className="w-20 h-20 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto">
+      <div className="max-w-md mx-auto py-20 text-center space-y-8 animate-fadeIn">
+        <div className="w-20 h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto border border-primary/20">
           <AlertCircle size={40} />
         </div>
         <div className="space-y-2">
-          <h2 className="text-2xl font-black text-slate-900">
+          <h2 className="text-2xl font-bold text-white font-display uppercase">
             Analysis Halted
           </h2>
-          <p className="text-slate-500 font-medium">{error}</p>
+          <p className="text-neutral-400 font-medium">{error}</p>
         </div>
         <button
           onClick={fetchData}
-          className="flex items-center gap-2 mx-auto px-6 py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-all"
+          className="flex items-center gap-2 mx-auto px-6 py-3 bg-neutral-800 text-white rounded-lg font-bold hover:bg-neutral-700 transition-all border border-neutral-700 font-display uppercase tracking-wider"
         >
           <RefreshCcw size={18} /> Retry Analysis
         </button>
