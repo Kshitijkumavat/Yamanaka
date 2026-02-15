@@ -60,7 +60,7 @@ function ProfileResult() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-32 space-y-8 animate-fadeIn">
+      <div className="flex flex-col items-center justify-center py-32 space-y-8 animate-fadeIn relative z-10">
         <div className="relative">
           <Loader2 size={64} className="text-primary animate-spin" />
           <div className="absolute inset-0 flex items-center justify-center">
@@ -81,7 +81,7 @@ function ProfileResult() {
 
   if (error) {
     return (
-      <div className="max-w-md mx-auto py-20 text-center space-y-8 animate-fadeIn">
+      <div className="max-w-md mx-auto py-20 text-center space-y-8 animate-fadeIn relative z-10">
         <div className="w-20 h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto border border-primary/20">
           <AlertCircle size={40} />
         </div>
@@ -105,7 +105,7 @@ function ProfileResult() {
   if (!data) return null;
 
   return (
-    <div className="space-y-8 py-6">
+    <div className="space-y-8 py-6 relative z-10">
       <div className="flex flex-col md:flex-row gap-8">
         <div className="md:w-1/3">
           <PersonaCard persona={data.persona} profile={data.profile} />

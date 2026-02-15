@@ -36,7 +36,7 @@ function Index() {
   };
 
   return (
-    <div className="space-y-16 py-16 animate-fadeIn">
+    <div className="space-y-16 py-16 animate-fadeIn relative z-10">
       <div className="text-center space-y-6">
         <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white uppercase font-display leading-[0.9]">
           Intelligence for <span className="text-primary">Outreach.</span>
@@ -54,8 +54,8 @@ function Index() {
           </div>
           <input
             {...register("url")}
-            placeholder="Paste LinkedIn Profile URL (e.g., linkedin.com/in/username)"
-            className="w-full pl-14 pr-36 py-5 bg-surface border border-neutral-700 rounded-lg outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/50 shadow-level2 transition-all text-lg text-white placeholder:text-neutral-500"
+            placeholder="Paste LinkedIn Profile URL"
+            className="w-full pl-14 pr-36 py-5 bg-surface/50 backdrop-blur-sm border border-neutral-700 rounded-lg outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/50 shadow-level2 transition-all text-lg text-white placeholder:text-neutral-500"
           />
           <div className="absolute inset-y-2 right-2">
             <Button
@@ -86,7 +86,7 @@ function Index() {
                 to="/profile/$profileId"
                 params={{ profileId: item.profile.id }}
                 search={{ url: item.profile.url }}
-                className="flex items-center justify-between p-5 bg-surface border border-neutral-800 rounded-lg hover:border-primary hover:shadow-glow transition-all group"
+                className="flex items-center justify-between p-5 bg-surface/40 backdrop-blur-sm border border-neutral-800 rounded-lg hover:border-primary hover:shadow-glow transition-all group"
               >
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 bg-neutral-800 rounded-md flex items-center justify-center text-neutral-500 group-hover:bg-primary group-hover:text-white transition-colors">
