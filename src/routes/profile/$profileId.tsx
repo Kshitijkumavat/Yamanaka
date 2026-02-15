@@ -2,7 +2,7 @@ import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { generatePersonaIntelligence } from "../../services/gemini";
 import { useIntelligenceStore } from "../../lib/store";
-import { LinkedInProfile, ProfileIntelligence } from "../../lib/types";
+import { ProfileIntelligence } from "../../lib/types";
 import { Loader2, AlertCircle, RefreshCcw } from "lucide-react";
 import { PersonaCard } from "../../components/intelligence/PersonaCard";
 import { OutreachGenerator } from "../../components/outreach/generator";
@@ -24,23 +24,10 @@ function ProfileResult() {
       setLoading(true);
       setError(null);
 
-      const mockProfile: LinkedInProfile = {
-        id: profileId,
-        url: url,
-        fullName: profileId.replace(/-/g, " ").toUpperCase(),
-        headline: "Professional at Industry",
-        currentRole: "Lead",
-        company: "Global Corp",
-        location: "Remote",
-        about: "Experienced professional focused on growth and innovation.",
-        experience: ["Senior Manager", "Specialist"],
-        skills: ["Strategy", "Leadership"],
-      };
-
-      const result = await generatePersonaIntelligence(mockProfile);
+      const result = await generatePersonaIntelligence(url);
 
       const intelligence: ProfileIntelligence = {
-        profile: mockProfile,
+        profile: result.profile,
         persona: result.persona,
         outputs: result.outputs,
         timestamp: Date.now(),
@@ -56,7 +43,7 @@ function ProfileResult() {
 
   useEffect(() => {
     if (!history[profileId]) fetchData();
-  }, [profileId]);
+  }, [profileId, url]);
 
   if (loading) {
     return (
