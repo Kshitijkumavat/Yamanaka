@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["favicon.ico", "apple-touch-icon.png", "mask-icon.svg"],
       manifest: {
-        name: "YugenAI",
-        short_name: "YugenAI",
-        description: "YugenAI LinkedIn Intelligence and Outreach Generator",
+        name: "Yamanaka",
+        short_name: "Yamanaka",
+        description: "Yamanaka LinkedIn Intelligence and Outreach Generator",
         theme_color: "#ffffff",
         background_color: "#ffffff",
         display: "standalone",

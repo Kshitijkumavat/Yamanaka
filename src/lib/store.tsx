@@ -26,7 +26,7 @@ export const useIntelligenceStore = create<IntelligenceState>()(
       clearHistory: () => set({ history: {} }),
     }),
     {
-      name: "yugenai-intelligence-storage",
+      name: "Yamanaka-intelligence-storage",
     },
   ),
 );

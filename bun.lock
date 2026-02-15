@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "workspaces": {
     "": {
-      "name": "YugenAI",
+      "name": "Yamanaka",
       "dependencies": {
         "@gsap/react": "^2.1.2",
         "@hookform/resolvers": "^5.2.2",
